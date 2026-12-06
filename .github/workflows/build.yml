@@ -16,7 +16,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [12.x]
+        node-version: [22.x]
     env:
       solutionpath: Solution/PCFQRCode/bin/Debug/
       solutionname: PCFQRCode
@@ -31,7 +31,7 @@ jobs:
     - name: Use Node.js
       uses: actions/setup-node@v1
       with:
-        node-version: '12.x'
+        node-version: '22.x'
     
     - name: Cache Node.js modules
       uses: actions/cache@v1
