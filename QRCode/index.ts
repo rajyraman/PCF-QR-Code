@@ -1,80 +1,41 @@
-import { IInputs, IOutputs } from "./generated/ManifestTypes";
-import { QRCode, IQRProps } from "./QRCode";
 import * as React from "react";
-import * as ReactDOM from "react-dom";
+import { webLightTheme } from "@fluentui/react-components";
+import { IInputs, IOutputs } from "./generated/ManifestTypes";
+import { QRCode as QRCodeView } from "./QRCode";
+import { buildContent, pickSize, readColor, readLevel } from "./qr";
 
-export class PCFQRCode
-  implements ComponentFramework.StandardControl<IInputs, IOutputs> {
-  private _container: HTMLDivElement;
-  private _context: ComponentFramework.Context<IInputs>;
-  private _content: string;
-  private _notifyOutputChanged: () => void;
-  private _props: IQRProps = {
-    value: "",
-    bgColor: "#FFFFFF",
-    fgColor: "#000000",
-    size: 128
-  };
-  private onContentChanged(content: string) {
-    this._content = content;
-    this._notifyOutputChanged();
-  }
-  /**
-   * Empty constructor.
-   */
-  constructor() {}
+export class QRCode implements ComponentFramework.ReactControl<IInputs, IOutputs> {
+    public init(context: ComponentFramework.Context<IInputs>): void {
+        // Fit the code to the width it gets when no size is set.
+        context.mode.trackContainerResize(true);
+    }
 
-  /**
-   * Used to initialize the control instance. Controls can kick off remote server calls and other initialization actions here.
-   * Data-set values are not initialized here, use updateView.
-   * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to property names defined in the manifest, as well as utility functions.
-   * @param notifyOutputChanged A callback method to alert the framework that the control has new outputs ready to be retrieved asynchronously.
-   * @param state A piece of data that persists in one session for a single user. Can be set at any point in a controls life cycle by calling 'setControlState' in the Mode interface.
-   * @param container If a control is marked control-type='standard', it will receive an empty div element within which it can render its content.
-   */
-  public init(
-    context: ComponentFramework.Context<IInputs>,
-    notifyOutputChanged: () => void,
-    state: ComponentFramework.Dictionary,
-    container: HTMLDivElement
-  ) {
-    context.mode.trackContainerResize(true);
+    public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
+        const p = context.parameters;
+        const field = p.content;
+        const width = context.mode.allocatedWidth;
 
-    this._container = container;
-    this._context = context;
-    this._props.onContentChanged = this.onContentChanged.bind(this);
-    this._notifyOutputChanged = notifyOutputChanged;
-  }
+        return React.createElement(QRCodeView, {
+            content: buildContent(field.raw, p.contentFormat.raw),
+            size: pickSize(p.size.raw, width > 0 ? width : undefined),
+            fgColor: readColor(p.foregroundColour.raw, "#000000"),
+            bgColor: readColor(p.backgroundColour.raw, "#ffffff"),
+            level: readLevel(p.errorCorrection.raw),
+            showText: p.showText.raw === "yes",
+            allowDownload: p.allowDownload.raw !== "no",
+            align: p.alignment.raw === "center" ? "center" : "start",
+            masked: field.security?.readable === false,
+            theme: context.fluentDesignLanguage?.tokenTheme ?? webLightTheme,
+            getString: (key: string) => context.resources.getString(key),
+        });
+    }
 
-  /**
-   * Called when any value in the property bag has changed. This includes field values, data-sets, global values such as container height and width, offline status, control metadata values such as label, visible, etc.
-   * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to names defined in the manifest, as well as utility functions
-   */
-  public updateView(context: ComponentFramework.Context<IInputs>): void {
-    // Add code to update control view
-    this._props.value = context.parameters.content.raw || "";
-    this._props.bgColor =
-      context.parameters.backgroundColour.raw || "#FFFFFF";
-    this._props.fgColor =
-      context.parameters.foregroundColour.raw || "#000000";
-    this._props.size = context.parameters.size.raw || 128;
-    ReactDOM.render(React.createElement(QRCode, this._props), this._container);
-  }
+    public getOutputs(): IOutputs {
+        // Display only: the control never changes the field.
+        return {};
+    }
 
-  /**
-   * It is called by the framework prior to a control receiving new data.
-   * @returns an object based on nomenclature defined in manifest, expecting object[s] for property marked as “bound” or “output”
-   */
-  public getOutputs(): IOutputs {
-    return {};
-  }
-
-  /**
-   * Called when the control is to be removed from the DOM tree. Controls should use this call for cleanup.
-   * i.e. cancelling any pending remote calls, removing listeners, etc.
-   */
-  public destroy(): void {
-    // Add code to cleanup control if necessary
-    ReactDOM.unmountComponentAtNode(this._container);
-  }
+    public destroy(): void {
+        // Nothing to clean up: the platform unmounts the React tree.
+    }
 }

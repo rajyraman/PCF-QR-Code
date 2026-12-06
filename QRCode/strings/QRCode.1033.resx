@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Control_Name" xml:space="preserve"><value>QR Code</value></data>
+  <data name="Control_Desc" xml:space="preserve"><value>Shows a QR code for a text, URL, e-mail or phone field, or for a link built from it, with download as PNG or SVG. Revamp of the PCF QR Code by Natraj Yegnaraman.</value></data>
+
+  <data name="Content_Name" xml:space="preserve"><value>Content</value></data>
+  <data name="Content_Desc" xml:space="preserve"><value>The field to encode: text, URL, e-mail, phone or multiple lines of text.</value></data>
+  <data name="Format_Name" xml:space="preserve"><value>Content format</value></data>
+  <data name="Format_Desc" xml:space="preserve"><value>Optional text around the value. {0} is replaced by the value, e.g. https://contoso.com/orders/{0} or mailto:{0}. Without {0}, the value is added at the end.</value></data>
+  <data name="Size_Name" xml:space="preserve"><value>Size (pixels)</value></data>
+  <data name="Size_Desc" xml:space="preserve"><value>Width and height of the code, 64 to 1024. Leave empty to fit the available width (up to 256).</value></data>
+  <data name="Fg_Name" xml:space="preserve"><value>Foreground colour</value></data>
+  <data name="Fg_Desc" xml:space="preserve"><value>Colour of the dark squares, e.g. #000000. Keep it dark on a light background so phones can scan it.</value></data>
+  <data name="Bg_Name" xml:space="preserve"><value>Background colour</value></data>
+  <data name="Bg_Desc" xml:space="preserve"><value>Colour behind the code, e.g. #ffffff.</value></data>
+  <data name="Level_Name" xml:space="preserve"><value>Error correction</value></data>
+  <data name="Level_Desc" xml:space="preserve"><value>How much of the code can be damaged or covered and still scan. Higher levels make denser codes.</value></data>
+  <data name="Level_L" xml:space="preserve"><value>Low (7%)</value></data>
+  <data name="Level_M" xml:space="preserve"><value>Medium (15%)</value></data>
+  <data name="Level_Q" xml:space="preserve"><value>Quartile (25%)</value></data>
+  <data name="Level_H" xml:space="preserve"><value>High (30%)</value></data>
+  <data name="ShowText_Name" xml:space="preserve"><value>Show the text</value></data>
+  <data name="ShowText_Desc" xml:space="preserve"><value>Show the encoded text under the code.</value></data>
+  <data name="Download_Name" xml:space="preserve"><value>Allow download</value></data>
+  <data name="Download_Desc" xml:space="preserve"><value>Show a button to download the code as PNG or SVG.</value></data>
+  <data name="Align_Name" xml:space="preserve"><value>Alignment</value></data>
+  <data name="Align_Desc" xml:space="preserve"><value>Where the code sits in the space it has.</value></data>
+  <data name="Align_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Align_Center" xml:space="preserve"><value>Centre</value></data>
+  <data name="Option_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Option_No" xml:space="preserve"><value>No</value></data>
+
+  <data name="Empty" xml:space="preserve"><value>No content yet</value></data>
+  <data name="Download" xml:space="preserve"><value>Download</value></data>
+  <data name="Download_Png" xml:space="preserve"><value>PNG image</value></data>
+  <data name="Download_Svg" xml:space="preserve"><value>SVG image</value></data>
+  <data name="Aria_Code" xml:space="preserve"><value>QR code for {0}</value></data>
+  <data name="TooLong" xml:space="preserve"><value>This text is too long for a QR code.</value></data>
+</root>
