@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="PcfRevamp" constructor="QRCode" version="2.0.0"
+  <control namespace="RYR.PCFQRCodeComponent" constructor="PCFQRCode" version="2.0.0"
            display-name-key="Control_Name" description-key="Control_Desc"
            control-type="virtual">
 
-    <!-- Same name as the original: the text to encode -->
+    <!-- Same name, type and usage as 1.2.0: the text to encode -->
     <property name="content" display-name-key="Content_Name" description-key="Content_Desc"
-              of-type-group="text" usage="bound" required="true" />
+              of-type="SingleLine.Text" usage="bound" required="false" />
 
     <property name="contentFormat" display-name-key="Format_Name" description-key="Format_Desc"
               of-type="SingleLine.Text" usage="input" required="false" />
 
-    <!-- Same names as the original. They were bound properties there; here they are plain settings. -->
+    <!-- Same names, types and usage as 1.2.0, so 2.0 upgrades 1.2.0 in place. -->
     <property name="size" display-name-key="Size_Name" description-key="Size_Desc"
-              of-type="Whole.None" usage="input" required="false" />
+              of-type="Whole.None" usage="bound" required="false" />
     <property name="foregroundColour" display-name-key="Fg_Name" description-key="Fg_Desc"
-              of-type="SingleLine.Text" usage="input" required="false" />
+              of-type="SingleLine.Text" usage="bound" required="false" />
     <property name="backgroundColour" display-name-key="Bg_Name" description-key="Bg_Desc"
-              of-type="SingleLine.Text" usage="input" required="false" />
+              of-type="SingleLine.Text" usage="bound" required="false" />
 
     <property name="errorCorrection" display-name-key="Level_Name" description-key="Level_Desc"
               of-type="Enum" usage="input" required="false" default-value="M">
@@ -44,14 +44,6 @@
       <value name="start" display-name-key="Align_Start">start</value>
       <value name="center" display-name-key="Align_Center">center</value>
     </property>
-
-    <type-group name="text">
-      <type>SingleLine.Text</type>
-      <type>SingleLine.URL</type>
-      <type>SingleLine.Email</type>
-      <type>SingleLine.Phone</type>
-      <type>Multiple</type>
-    </type-group>
 
     <resources>
       <code path="index.ts" order="1" />

@@ -4,7 +4,7 @@ import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import { QRCode as QRCodeView } from "./QRCode";
 import { buildContent, pickSize, readColor, readLevel } from "./qr";
 
-export class QRCode implements ComponentFramework.ReactControl<IInputs, IOutputs> {
+export class PCFQRCode implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     public init(context: ComponentFramework.Context<IInputs>): void {
         // Fit the code to the width it gets when no size is set.
         context.mode.trackContainerResize(true);
